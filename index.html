@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WeBase NFC Contact Card</title>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* BODY */
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #050816 0%,
+    #0D324D 35%,
+    #1B1B3A 70%,
+    #7F5A83 100%
+    );
+
+}
+
+/* CARD */
+
+.card{
+
+    width:420px;
+
+    background:rgba(15,15,25,0.55);
+
+    backdrop-filter:blur(30px);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:40px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,0.55);
+
+}
+
+/* TOP SECTION */
+
+.top{
+
+    padding:35px 30px 25px;
+
+    text-align:center;
+
+}
+
+/* LOGO */
+
+.logo img{
+
+    width:170px;
+
+    display:block;
+
+    margin:auto;
+
+    margin-bottom:20px;
+
+}
+
+/* COMPANY */
+
+.company{
+
+    font-size:15px;
+
+    color:#C084FC;
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+    margin-bottom:25px;
+
+}
+
+/* NAME */
+
+.name{
+
+    font-size:54px;
+
+    line-height:1.05;
+
+    color:#FFFFFF;
+
+    font-weight:700;
+
+    margin-bottom:35px;
+
+}
+
+/* ACTION BUTTONS */
+
+.actions{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:18px;
+
+}
+
+.action-btn{
+
+    width:78px;
+    height:78px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    color:#FFFFFF;
+
+    font-size:28px;
+
+    text-decoration:none;
+
+    transition:0.3s;
+}
+
+.action-btn:hover{
+
+    transform:scale(1.08);
+
+    background:#A855F7;
+
+}
+
+/* INFO SECTION */
+
+.info-section{
+
+    margin:25px;
+
+    border-radius:32px;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+    180deg,
+    rgba(255,255,255,0.05),
+    rgba(127,90,131,0.28)
+    );
+
+}
+
+/* INFO ROW */
+
+.info-row{
+
+    padding:24px 28px;
+
+    border-bottom:1px solid rgba(255,255,255,0.08);
+
+}
+
+.info-row:last-child{
+    border-bottom:none;
+}
+
+/* LABEL */
+
+.label{
+
+    color:#B8BCC8;
+
+    font-size:14px;
+
+    margin-bottom:10px;
+
+    text-transform:lowercase;
+
+}
+
+/* VALUE */
+
+.value{
+
+    color:#FFFFFF;
+
+    font-size:20px;
+
+    line-height:1.6;
+
+    font-weight:500;
+
+    word-break:break-word;
+
+}
+
+.value a{
+
+    color:#FFFFFF;
+
+    text-decoration:none;
+
+}
+
+/* BOTTOM BUTTONS */
+
+.bottom-buttons{
+
+    margin:0 25px 25px;
+
+}
+
+.bottom-btn{
+
+    width:100%;
+
+    display:block;
+
+    padding:22px 28px;
+
+    margin-bottom:16px;
+
+    border-radius:28px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #7F5A83,
+    #A855F7
+    );
+
+    color:#FFFFFF;
+
+    text-decoration:none;
+
+    font-size:20px;
+
+    font-weight:500;
+
+    border:none;
+
+    transition:0.3s;
+
+}
+
+.bottom-btn:hover{
+
+    transform:translateY(-3px);
+
+    background:
+    linear-gradient(
+    135deg,
+    #9333EA,
+    #C084FC
+    );
+
+}
+
+/* FOOTER */
+
+.footer{
+
+    text-align:center;
+
+    padding-bottom:20px;
+
+    color:#AEB4C2;
+
+    font-size:13px;
+
+}
+
+/* MOBILE */
+
+@media(max-width:480px){
+
+    .card{
+        width:100%;
+    }
+
+    .name{
+        font-size:44px;
+    }
+
+    .action-btn{
+
+        width:65px;
+        height:65px;
+
+        font-size:24px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- TOP -->
+
+    <div class="top">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <img src="image.png" alt="WeBase Logo">
+
+        </div>
+
+        <!-- COMPANY -->
+
+        <div class="company">
+
+            WEBASE BRANDINGS
+
+        </div>
+
+        <!-- NAME -->
+
+        <div class="name">
+
+            Prabhu<br>
+            Rajesh Kumar
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="actions">
+
+            <!-- MESSAGE -->
+
+            <a class="action-btn"
+            href="sms:9894464303">
+
+                <i class="fa-solid fa-comment"></i>
+
+            </a>
+
+            <!-- CALL -->
+
+            <a class="action-btn"
+            href="tel:9894464303">
+
+                <i class="fa-solid fa-phone"></i>
+
+            </a>
+
+            <!-- VIDEO CALL -->
+
+            <a class="action-btn"
+            href="https://meet.google.com/"
+            target="_blank">
+
+                <i class="fa-solid fa-video"></i>
+
+            </a>
+
+            <!-- EMAIL -->
+
+            <a class="action-btn"
+            href="mailto:info@webase.co.in">
+
+                <i class="fa-solid fa-envelope"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- INFO SECTION -->
+
+    <div class="info-section">
+
+        <!-- PHONE 1 -->
+
+        <div class="info-row">
+
+            <div class="label">
+
+                phone
+
+            </div>
+
+            <div class="value">
+
+                <a href="tel:9894464303">
+
+                    +91 98944 64303
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- PHONE 2 -->
+
+        <div class="info-row">
+
+            <div class="label">
+
+                phone
+
+            </div>
+
+            <div class="value">
+
+                <a href="tel:9842754454">
+
+                    +91 98427 54454
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- WEBSITE -->
+
+        <div class="info-row">
+
+            <div class="label">
+
+                homepage
+
+            </div>
+
+            <div class="value">
+
+                <a href="https://webase.co.in/"
+                target="_blank">
+
+                    https://webase.co.in/
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- ADDRESS -->
+
+        <div class="info-row">
+
+            <div class="label">
+
+                work
+
+            </div>
+
+            <div class="value">
+
+                5, Gandhi Nagar,
+                Nggo Colony,
+                Erode,
+                Tamil Nadu 638009,
+                India.
+
+            </div>
+
+        </div>
+
+        <!-- SERVICES -->
+
+        <div class="info-row">
+
+            <div class="label">
+
+                notes
+
+            </div>
+
+            <div class="value">
+
+                Web & App Development |
+                Creative Designs |
+                Ad Shoots |
+                Video Making |
+                Social Media Marketing |
+                WhatsApp API |
+                In-Store LED Advertising
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BOTTOM BUTTONS -->
+
+    <div class="bottom-buttons">
+
+        <!-- SAVE CONTACT -->
+
+        <a class="bottom-btn"
+        href="prabhu.vcf"
+        download>
+
+            Create New Contact
+
+        </a>
+
+        <!-- GOOGLE MAP -->
+
+        <a class="bottom-btn"
+
+        href="https://www.google.com/maps/place/WeBase+Brandings/@11.3360695,77.7144897"
+
+        target="_blank">
+
+            Open Google Maps
+
+        </a>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        NFC Digital Visiting Card
+
+    </div>
+
+</div>
+
+</body>
+</html>
